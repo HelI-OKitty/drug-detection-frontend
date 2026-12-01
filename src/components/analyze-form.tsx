@@ -342,7 +342,12 @@ export default function AnalyzeForm({ title = "단순 분석", hideIntro = false
         </div>
       </form>}
 
-      {unsupportedOnly && <UnsupportedNote retry />}
+      {unsupportedOnly && (
+        <section className={styles.card} aria-label="텍스트 분석">
+          <UnsupportedNote retry />
+          <DisclosureText text={text} label="입력한 텍스트" empty="입력한 텍스트가 없습니다." />
+        </section>
+      )}
 
       {results && !unsupportedOnly && (
         <section className={styles.resultCard} data-tone={results.isDrug ? "danger" : textResultMissing ? "muted" : "safe"} aria-labelledby="overall-title" aria-live="polite">
@@ -359,8 +364,8 @@ export default function AnalyzeForm({ title = "단순 분석", hideIntro = false
               <h3 className={styles.itemTitle}>텍스트 분석 <Verdict positive={results.textResult?.isDrug ?? null} /><SourceTag source={results.textResult?.source ?? null} /></h3>
               </div>
               <div className={styles.itemBody}>
+                <DisclosureText text={text} label="입력한 텍스트" empty="입력한 텍스트가 없습니다." />
                 {textUnsupported ? <UnsupportedNote retry /> : <>
-                  <DisclosureText text={text} label="입력한 텍스트" empty="입력한 텍스트가 없습니다." />
                   {results.textResult ? <>
                     {results.textResult.source !== "rule" && <Score label="텍스트 마약 확률" value={results.textResult.score} />}
                     <MatchTags terms={results.textResult.matchedTerms} intents={results.textResult.matchedIntents} />
@@ -403,9 +408,9 @@ export default function AnalyzeForm({ title = "단순 분석", hideIntro = false
                         {ocrUnsupported ? <UnsupportedNote /> : <>
                           {ocr.isDrug === null && <p className={styles.itemMeta}>{missingVerdictReason(ocr.source)}</p>}
                           {ocr.source !== "rule" && <Score label="OCR 마약 확률" value={ocr.score} />}
-                          <DisclosureText text={ocr.text} />
                           <MatchTags terms={ocr.matchedTerms} intents={ocr.matchedIntents} />
                         </>}
+                        <DisclosureText text={ocr.text} />
                       </div>
                       );
                     }) : result.ocrText.trim() ? <DisclosureText text={result.ocrText} /> : <p className={styles.subEmpty}>OCR 결과가 없습니다.</p>}
